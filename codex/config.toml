@@ -1,7 +1,0 @@
-# Managed by codex-devcontainer-dotfiles.
-approval_policy = "on-request"
-sandbox_mode = "workspace-write"
-cli_auth_credentials_store = "file"
-
-[sandbox_workspace_write]
-network_access = false

@@ -4,10 +4,6 @@
   "dotfiles.installCommand": "install-devcontainer.sh",
 
   "dev.containers.defaultFeatures": {
-    "ghcr.io/novanmondon/codex-devcontainer-feature/codex-secure:1": {
-      "codexVersion": "0.121.0",
-      "enableFirewall": true,
-      "includeGitHubMetaRanges": true
-    }
+    "ghcr.io/novanmondon/codex-devcontainer-feature/codex:1": {}
   }
 }

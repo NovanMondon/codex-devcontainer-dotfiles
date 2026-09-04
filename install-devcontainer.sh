@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-codex_home="${CODEX_HOME:-$HOME/.codex}"
+codex_version="0.152.0"
+node_version="22"
+nvm_version="0.40.7"
 
-if [ "$codex_home" = "/var/lib/codex-home" ]; then
-  for _ in $(seq 1 60); do
-    [ -f /run/codex-secure.ready ] && break
-    if [ -f /run/codex-secure.failed ]; then
-      printf 'dotfiles: codex-secure Feature initialization failed\n' >&2
-      exit 1
-    fi
-    sleep 1
-  done
-  if [ ! -f /run/codex-secure.ready ]; then
-    printf 'dotfiles: timed out waiting for codex-secure Feature initialization\n' >&2
+# nvm, node のインストールと設定
+if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+  nvm_dir="${NVM_DIR:-$HOME/.nvm}"
+  nvm_installer="https://raw.githubusercontent.com/nvm-sh/nvm/v${nvm_version}/install.sh"
+
+  export NVM_DIR="$nvm_dir"
+
+  if command -v curl >/dev/null 2>&1; then
+    curl --fail --location --silent --show-error "$nvm_installer" | bash
+  elif command -v wget >/dev/null 2>&1; then
+    wget --quiet --output-document=- "$nvm_installer" | bash
+  else
+    printf 'dotfiles: curl or wget is required to install Node.js\n' >&2
     exit 1
   fi
+
+  # shellcheck source=/dev/null
+  . "$NVM_DIR/nvm.sh"
+  nvm install "$node_version"
+  nvm alias default "$node_version"
 fi
 
-"$repo_dir/scripts/install-config.sh" "$codex_home"
-
-if [ "$codex_home" != "/var/lib/codex-home" ]; then
-  printf 'dotfiles: warning: CODEX_HOME is %s; the codex-secure Feature normally sets /var/lib/codex-home\n' "$codex_home" >&2
-fi
+# Codex のインストール
+npm install --global --no-audit --no-fund "@openai/codex@$codex_version"
