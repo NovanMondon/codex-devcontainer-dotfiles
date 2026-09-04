@@ -1,0 +1,13 @@
+{
+  "dotfiles.repository": "novanmondon/codex-devcontainer-dotfiles",
+  "dotfiles.targetPath": "~/dotfiles",
+  "dotfiles.installCommand": "install-devcontainer.sh",
+
+  "dev.containers.defaultFeatures": {
+    "ghcr.io/novanmondon/codex-devcontainer-feature/codex-secure:1": {
+      "codexVersion": "0.121.0",
+      "enableFirewall": true,
+      "includeGitHubMetaRanges": true
+    }
+  }
+}
