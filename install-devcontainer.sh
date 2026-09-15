@@ -32,7 +32,7 @@ fi
 # Codex のインストール
 npm install --global --no-audit --no-fund "@openai/codex@$codex_version"
 
-# 共通の AGENTS.md とskillsをインストール
+# 共通の AGENTS.md、設定、skillsをインストール
 if ! command -v git >/dev/null 2>&1; then
   printf 'dotfiles: git is required to install coding-agents\n' >&2
   exit 1
