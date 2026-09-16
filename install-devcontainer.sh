@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-codex_version="0.152.0"
+codex_version="latest"
 node_version="22"
 nvm_version="0.40.7"
 coding_agents_repository="https://github.com/NovanMondon/coding-agents.git"
