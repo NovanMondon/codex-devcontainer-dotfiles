@@ -21,4 +21,4 @@ if [ ! -d "$coding_agents_dir/.git" ]; then
   fi
   flock -u 9
 fi
-exec "$coding_agents_dir/bin/coding-agents" sync --automatic
+exec "$coding_agents_dir/tools/coding-agents-install" --devcontainer
